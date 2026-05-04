@@ -1,0 +1,41 @@
+// Генератор Prisma Client. По этой схеме Prisma создает типобезопасный клиент для работы с БД.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+// Источник данных. В задании разрешена любая СУБД, здесь используется SQLite для простого локального запуска.
+datasource db {
+  provider = "sqlite"
+}
+
+// Роль пользователя. Значения ограничены двумя вариантами из задания: admin или user.
+enum Role {
+  admin
+  user
+}
+
+// Основная модель пользователя в базе данных.
+model User {
+  // Уникальный идентификатор пользователя. UUID удобно использовать во внешних API.
+  id           String   @id @default(uuid())
+  // ФИО пользователя.
+  fullName     String
+  // Дата рождения.
+  birthDate    DateTime
+  // Email должен быть уникальным, чтобы по нему можно было безопасно авторизоваться.
+  email        String   @unique
+  // В базе хранится не пароль, а bcrypt-хэш пароля.
+  passwordHash String
+  // По умолчанию зарегистрированный пользователь получает обычную роль user.
+  role         Role     @default(user)
+  // Статус активности. false означает, что пользователь заблокирован.
+  isActive     Boolean  @default(true)
+  // Служебные даты создания и последнего обновления записи.
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Индексы ускоряют фильтрацию по роли и статусу при росте таблицы.
+  @@index([role])
+  @@index([isActive])
+}

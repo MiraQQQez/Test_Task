@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users Service</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Express API</p>
+        <h1>Users Service</h1>
+      </div>
+      <div class="server-state">
+        <span class="state-dot" id="healthDot"></span>
+        <span id="healthText">Проверка сервера</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel auth-panel" aria-labelledby="authTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Доступ</p>
+            <h2 id="authTitle">Вход и регистрация</h2>
+          </div>
+          <button class="secondary-button" id="logoutButton" type="button">Выйти</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Auth tabs">
+          <button class="tab-button active" type="button" data-auth-tab="login">Вход</button>
+          <button class="tab-button" type="button" data-auth-tab="register">Регистрация</button>
+        </div>
+
+        <form class="form auth-form" id="loginForm" data-auth-panel="login">
+          <label>
+            Email
+            <input name="email" type="email" value="admin@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            Пароль
+            <input name="password" type="password" value="Admin123!" autocomplete="current-password" required />
+          </label>
+          <button class="primary-button" type="submit">Войти</button>
+        </form>
+
+        <form class="form auth-form hidden" id="registerForm" data-auth-panel="register">
+          <label>
+            ФИО
+            <input name="fullName" type="text" placeholder="Иван Иванов" autocomplete="name" required />
+          </label>
+          <label>
+            Дата рождения
+            <input name="birthDate" type="date" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" placeholder="ivan@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            Пароль
+            <input name="password" type="password" minlength="8" autocomplete="new-password" required />
+          </label>
+          <button class="primary-button" type="submit">Зарегистрировать</button>
+        </form>
+      </section>
+
+      <section class="panel session-panel" aria-labelledby="sessionTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Сессия</p>
+            <h2 id="sessionTitle">Текущий пользователь</h2>
+          </div>
+          <span class="role-badge" id="roleBadge">Нет входа</span>
+        </div>
+
+        <dl class="details">
+          <div>
+            <dt>ID</dt>
+            <dd id="currentUserId">-</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="currentUserEmail">-</dd>
+          </div>
+          <div>
+            <dt>ФИО</dt>
+            <dd id="currentUserName">-</dd>
+          </div>
+          <div>
+            <dt>Статус</dt>
+            <dd id="currentUserStatus">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel wide-panel" aria-labelledby="usersTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h2 id="usersTitle">Пользователи</h2>
+          </div>
+          <button class="secondary-button" id="loadUsersButton" type="button">Обновить</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ФИО</th>
+                <th>Email</th>
+                <th>Роль</th>
+                <th>Статус</th>
+                <th>ID</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr>
+                <td colspan="6" class="empty-cell">Войдите админом и нажмите обновить</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="lookupTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Поиск</p>
+            <h2 id="lookupTitle">Пользователь по ID</h2>
+          </div>
+        </div>
+
+        <form class="form inline-form" id="lookupForm">
+          <label>
+            ID пользователя
+            <input name="id" type="text" placeholder="uuid" required />
+          </label>
+          <button class="primary-button" type="submit">Получить</button>
+        </form>
+
+        <pre class="result-box" id="lookupResult">Результат появится здесь</pre>
+      </section>
+
+      <section class="panel" aria-labelledby="blockTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Статус</p>
+            <h2 id="blockTitle">Блокировка</h2>
+          </div>
+        </div>
+
+        <form class="form inline-form" id="blockForm">
+          <label>
+            ID пользователя
+            <input name="id" type="text" placeholder="uuid" required />
+          </label>
+          <button class="danger-button" type="submit">Заблокировать</button>
+        </form>
+
+        <pre class="result-box" id="blockResult">Результат появится здесь</pre>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
